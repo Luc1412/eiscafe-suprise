@@ -91,6 +91,79 @@ const cakeImages: OfferImage[] = [
   },
 ];
 
+const iceCreamImages: OfferImage[] = [
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-05.jpg",
+    alt: "Eistheke mit einer Auswahl verschiedenfarbiger Eissorten",
+    title: "Unsere Eisauswahl",
+    description:
+      "Ein Blick in unsere Eistheke zeigt die Vielfalt des hausgemachten Eises und lädt zum Auswählen und Kombinieren ein.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-10.jpg",
+    alt: "Heidelbeereisbecher links und Erdbeereisbecher rechts auf der Terrasse",
+    title: "Heidelbeer- & Erdbeereisbecher",
+    description:
+      "Links ein Heidelbeereisbecher, rechts ein Erdbeereisbecher: Fruchtige Beeren, Eis, Sahne und Waffeln laden zum Genießen auf der Terrasse ein.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-06.jpg",
+    alt: "Schwedeneisbecher mit Vanilleeis, Sahne, Apfelmus und Eierlikör",
+    title: "Schwedeneisbecher",
+    description:
+      "Vanilleeis, Apfelmus und Sahne werden mit Eierlikör verfeinert und im gläsernen Eisbecher serviert.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-08.jpg",
+    alt: "Krokanteisbecher mit Sahne, Eierlikör, Krokant und Waffel im hohen Glas",
+    title: "Krokanteisbecher",
+    description:
+      "Knuspriger Krokant ergänzt Eis, Sahne und Eierlikör. Eine Waffel rundet den Eisbecher im hohen Glas ab.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-11.jpg",
+    alt: "Fürst-Pückler-Eis mit Früchten, Sahne, roter Sauce und Schokoladenraspeln",
+    title: "Fürst-Pückler-Eis",
+    description:
+      "Schokoladen-, Vanille- und Erdbeereis werden mit Früchten, Sahne, roter Sauce und Schokoladenraspeln auf einem Teller angerichtet.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-09.jpg",
+    alt: "Kindereisbecher Pinocchio mit buntem Gesicht, Waffelhut und Süßigkeiten",
+    title: "Kindereisbecher Pinocchio",
+    description:
+      "Ein buntes Eisgesicht mit Süßigkeiten, Streuseln und einer Waffeltüte als Hut macht Pinocchio zur süßen Überraschung für kleine Gäste.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-04.jpg",
+    alt: "Eisbecher Feuerkirsche mit Vanilleeis, heißen Kirschen, Sahne und Waffel",
+    title: "Eisbecher Feuerkirsche",
+    description:
+      "Vanilleeis trifft auf heiße Kirschen. Sahne und eine knusprige Waffel ergänzen den Kontrast von warm und kalt.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-07.jpg",
+    alt: "Coupe Noisette mit Sahne, Nüssen und separat servierter warmer Rumschokolade",
+    title: "Coupe Noisette",
+    description:
+      "Ein nussiger Eisgenuss mit Sahne und warmer Rumschokolade. Die Rumschokolade wird separat zum Übergießen serviert.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-02.jpg",
+    alt: "Eiskaffee links und Eisschokolade rechts, jeweils mit Eis und Sahne",
+    title: "Eiskaffee & Eisschokolade",
+    description:
+      "Links Eiskaffee, rechts Eisschokolade: Zwei kühle Klassiker mit Eis und einer Sahnehaube für eine genussvolle Pause im Café.",
+  },
+  {
+    src: "/images/offers/hausgemachtes-eis/hausgemachtes-eis-03.jpg",
+    alt: "Fruchtiger Eisshake im hohen Glas mit Trinkhalm",
+    title: "Eisshake mit Früchten",
+    description:
+      "Früchte und Eis verbinden sich zu einem cremigen, erfrischenden Shake, serviert im hohen Glas.",
+  },
+];
+
 const specialOccasionImages: OfferImage[] = [
   {
     src: "/images/offers/besondere-anlaesse/besondere-anlaesse-01.webp",
@@ -280,6 +353,7 @@ const offers: Offer[] = [
     detail:
       "Unser Eis wird im Café selbst hergestellt. Neben beliebten Klassikern gibt es saisonale Sorten und Eisbecher für kleine Pausen oder den Besuch mit Familie und Freunden.",
     icon: IceCreamBowl,
+    images: iceCreamImages,
   },
   {
     title: "Kaffee & Getränke",
