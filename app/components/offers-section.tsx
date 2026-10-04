@@ -32,6 +32,65 @@ type Offer = {
   images?: OfferImage[];
 };
 
+const cakeImages: OfferImage[] = [
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-01.jpg",
+    alt: "Omas Käsetorte mit Streuseln und Puderzucker",
+    title: "Omas Käsetorte",
+    description:
+      "Omas Käsetorte verbindet eine cremige Käsefüllung mit goldbraunen Streuseln und einer feinen Schicht Puderzucker.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-04.jpg",
+    alt: "Wiener Apfelkuchen mit einem angerichteten Stück neben einer Tasse Kaffee",
+    title: "Wiener Apfelkuchen",
+    description:
+      "Saftige Äpfel und goldbraune Streusel machen den Wiener Apfelkuchen zu einem fruchtigen Begleiter für eine Tasse Kaffee.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-07.jpg",
+    alt: "Erdbeer-Sahne-Torte mit Erdbeeren, Sahnetupfen und roter Spiralverzierung",
+    title: "Erdbeer-Sahne-Torte",
+    description:
+      "Fruchtige Erdbeeren und cremige Sahne bilden die Grundlage dieser Torte. Erdbeeren, Sahnetupfen und eine rote Spirale schmücken die Oberfläche.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-03.jpg",
+    alt: "Heidelbeer-Sahne-Torte mit Fruchtspiegel, Sahnetupfen und Heidelbeeren",
+    title: "Heidelbeer-Sahne-Torte",
+    description:
+      "Fruchtige Heidelbeeren und cremige Sahne treffen auf einen dunklen Fruchtspiegel, verziert mit Sahnetupfen und einzelnen Heidelbeeren.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-06.jpg",
+    alt: "Mandarinen-Mango-Sahne-Torte mit gelbem Fruchtspiegel und einem angerichteten Stück",
+    title: "Mandarinen-Mango-Sahne-Torte",
+    description:
+      "Mandarinen und Mango ergänzen die cremige Sahnefüllung. Ein leuchtend gelber Fruchtspiegel rundet die Torte ab.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-02.jpg",
+    alt: "Angeschnittene Nuss-Mandel-Torte mit heller Füllung und Nussdekoration",
+    title: "Nuss-Mandel-Torte",
+    description:
+      "Nüsse und Mandeln geben dieser Torte ihren besonderen Charakter. Der Anschnitt zeigt die hellen Böden und die sahnige Füllung.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-08.jpg",
+    alt: "Schwarzwälder Kirschtorte mit rosa Sahneverzierung und Schokoladenraspeln",
+    title: "Schwarzwälder Kirschtorte",
+    description:
+      "Schokolade, Kirschen und Creme vereinen sich in diesem Tortenklassiker. Rosa Buttercremeverzierung und Schokoladenraspeln geben ihm eine besondere Optik.",
+  },
+  {
+    src: "/images/offers/torten-kuchen/torten-kuchen-05.jpg",
+    alt: "Frankfurter Kranz mit Krokant, Cremetupfen und roten Früchten",
+    title: "Frankfurter Kranz",
+    description:
+      "Der Frankfurter Kranz in klassischer Ringform trägt eine Krokantkruste, helle Cremetupfen und rote Fruchtdekoration.",
+  },
+];
+
 const specialOccasionImages: OfferImage[] = [
   {
     src: "/images/offers/besondere-anlaesse/besondere-anlaesse-01.webp",
@@ -213,6 +272,7 @@ const offers: Offer[] = [
     detail:
       "Ob ein Stück Kuchen zum Kaffee oder eine Torte für die Kaffeetafel: Unsere Backwaren entstehen mit sorgfältig ausgewählten Zutaten und viel Erfahrung im Haus.",
     icon: CakeSlice,
+    images: cakeImages,
   },
   {
     title: "Hausgemachtes Eis",
