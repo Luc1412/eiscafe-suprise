@@ -43,6 +43,11 @@ export default function ImpressumPage() {
               verlinkten Seiten sind ausschließlich deren Betreiber
               verantwortlich.
             </p>
+            <h2>KI-Unterstützung</h2>
+            <p>
+              Bei der Entwicklung dieser Website und beim Verfassen von
+              Website-Texten kamen KI-Werkzeuge zum Einsatz.
+            </p>
           </div>
         </section>
       </main>
