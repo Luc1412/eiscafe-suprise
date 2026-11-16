@@ -3,6 +3,7 @@ import { CakeSlice, Clock3, MapPin, Navigation, Phone } from "lucide-react";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { ImageGallery } from "./components/image-gallery";
+import { AdventAnnouncement } from "./components/advent-announcement";
 import { MapConsent } from "./components/map-consent";
 import { OffersSection } from "./components/offers-section";
 
@@ -145,6 +146,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <AdventAnnouncement />
 
         <ImageGallery images={carouselImages} />
 
