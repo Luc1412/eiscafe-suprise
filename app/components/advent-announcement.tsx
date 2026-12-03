@@ -1,3 +1,5 @@
+import { adventHoursLabel } from "../opening-hours";
+
 export function AdventAnnouncement() {
   return (
     <section
@@ -44,7 +46,7 @@ export function AdventAnnouncement() {
           </h2>
           <p className="mt-4 text-lg font-semibold">Samstags und sonntags</p>
           <p className="mt-1 font-display text-4xl font-bold text-[#f3d696] sm:text-6xl">
-            13 bis 18 Uhr
+            {adventHoursLabel}
           </p>
         </div>
       </div>

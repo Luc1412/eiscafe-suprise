@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { connection } from "next/server";
 import { CakeSlice, Clock3, MapPin, Navigation, Phone } from "lucide-react";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
@@ -6,6 +7,14 @@ import { ImageGallery } from "./components/image-gallery";
 import { AdventAnnouncement } from "./components/advent-announcement";
 import { MapConsent } from "./components/map-consent";
 import { OffersSection } from "./components/offers-section";
+import {
+  adventHoursLabel,
+  adventWeekends,
+  formatDate,
+  getOpeningHoursSeason,
+  getWinterOpeningHoursSpecification,
+  winterBreak,
+} from "./opening-hours";
 
 const carouselImages = [
   {
@@ -86,13 +95,21 @@ const localBusinessJsonLd = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const { winterBreakActive, showAdventHours } = getOpeningHoursSeason();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessJsonLd),
+          __html: JSON.stringify({
+            ...localBusinessJsonLd,
+            openingHoursSpecification: winterBreakActive
+              ? getWinterOpeningHoursSpecification()
+              : localBusinessJsonLd.openingHoursSpecification,
+          }),
         }}
       />
       <SiteHeader />
@@ -147,7 +164,7 @@ export default function Home() {
           </div>
         </section>
 
-        <AdventAnnouncement />
+        {showAdventHours && <AdventAnnouncement />}
 
         <ImageGallery images={carouselImages} />
 
@@ -196,22 +213,59 @@ export default function Home() {
               <div className="mb-4 flex items-center gap-3 text-[#AE3460]">
                 <Clock3 aria-hidden="true" className="size-6" />
                 <h3 className="font-(family-name:--font-display) text-2xl font-bold">
-                  Unsere Öffnungszeiten sind:
+                  {winterBreakActive
+                    ? "Betriebsferien"
+                    : "Unsere Öffnungszeiten sind:"}
                 </h3>
               </div>
-              <dl className="divide-y divide-[#f0dde1]">
-                {hours.map(([day, time]) => (
-                  <div
-                    key={day}
-                    className="grid grid-cols-[1fr_auto] gap-4 py-4"
-                  >
-                    <dt className="font-bold text-[#201513]">{day}</dt>
-                    <dd className="text-right font-black text-[#AE3460]">
-                      <time>{time}</time>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              {winterBreakActive ? (
+                <div className="space-y-4 text-[#4d3a35]">
+                  <p>
+                    Wir haben vom{" "}
+                    <time dateTime={winterBreak.from}>
+                      {formatDate(winterBreak.from)}
+                    </time>{" "}
+                    bis einschließlich{" "}
+                    <time dateTime={winterBreak.through}>
+                      {formatDate(winterBreak.through)}
+                    </time>{" "}
+                    geschlossen.
+                  </p>
+                  {showAdventHours && (
+                    <div className="border-t border-[#f0dde1] pt-4">
+                      <p className="font-bold text-[#201513]">
+                        An den Adventswochenenden geöffnet, jeweils{" "}
+                        {adventHoursLabel}
+                      </p>
+                      <ul className="mt-2 grid gap-1">
+                        {adventWeekends.map(({ from, through }) => (
+                          <li key={from}>
+                            <time dateTime={from}>{formatDate(from)}</time>
+                            {" – "}
+                            <time dateTime={through}>
+                              {formatDate(through)}
+                            </time>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <dl className="divide-y divide-[#f0dde1]">
+                  {hours.map(([day, time]) => (
+                    <div
+                      key={day}
+                      className="grid grid-cols-[1fr_auto] gap-4 py-4"
+                    >
+                      <dt className="font-bold text-[#201513]">{day}</dt>
+                      <dd className="text-right font-black text-[#AE3460]">
+                        <time>{time}</time>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
           </div>
         </section>
