@@ -38,9 +38,9 @@ export function AdventAnnouncement() {
           </div>
           <h2
             id="advent-heading"
-            className="font-display mx-auto max-w-3xl text-3xl font-bold text-balance hyphens-auto wrap-break-word sm:text-5xl"
+            className="font-display mx-auto max-w-3xl text-3xl font-bold text-balance hyphens-manual sm:text-5xl"
           >
-            An den Adventswochenenden geöffnet
+            An den Advents&shy;wochenenden geöffnet
           </h2>
           <p className="mt-4 text-lg font-semibold">Samstags und sonntags</p>
           <p className="mt-1 font-display text-4xl font-bold text-[#f3d696] sm:text-6xl">
